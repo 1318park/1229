@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>해운대문화원 - 문화와 예술의 공간</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .hero {
+            margin-top: 70px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s 0.2s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #667eea;
+        }
+
+        .programs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .program-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .program-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .program-content {
+            padding: 1.5rem;
+        }
+
+        .program-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .program-content p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .program-content .date {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .notice-section {
+            background: #f8f9fa;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            margin-bottom: 4rem;
+        }
+
+        .notice-list {
+            list-style: none;
+        }
+
+        .notice-item {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+
+        .notice-item:hover {
+            background: #e9ecef;
+        }
+
+        .notice-title {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .notice-date {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .info-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .info-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .info-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        footer {
+            background: #2d3748;
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 2rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255,255,255,0.3);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🎨 해운대문화원</div>
+            <ul class="nav-links">
+                <li><a href="#programs">프로그램</a></li>
+                <li><a href="#notice">공지사항</a></li>
+                <li><a href="#info">이용안내</a></li>
+                <li><a href="#contact">문의</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>문화와 예술의 공간</h1>
+        <p>다양한 문화 프로그램과 함께 성장하는 해운대문화원</p>
+        <a href="#programs" class="cta-button">프로그램 보기</a>
+    </section>
+
+    <div class="container">
+        <section id="programs">
+            <h2 class="section-title">진행중인 프로그램</h2>
+            <div class="programs">
+                <div class="program-card">
+                    <div class="program-image">🎭</div>
+                    <div class="program-content">
+                        <h3>연극 교실</h3>
+                        <p>초보자부터 전문가까지 누구나 참여 가능한 연극 수업입니다.</p>
+                        <p class="date">매주 수요일 19:00 - 21:00</p>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-image">🎨</div>
+                    <div class="program-content">
+                        <h3>미술 워크샵</h3>
+                        <p>다양한 미술 기법을 배우고 창작 활동을 경험해보세요.</p>
+                        <p class="date">매주 토요일 14:00 - 16:00</p>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-image">🎵</div>
+                    <div class="program-content">
+                        <h3>클래식 음악 감상</h3>
+                        <p>매월 특별한 테마로 진행되는 클래식 음악 감상회입니다.</p>
+                        <p class="date">매월 첫째 주 금요일 19:30</p>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-image">📚</div>
+                    <div class="program-content">
+                        <h3>독서 토론회</h3>
+                        <p>매달 선정된 도서를 함께 읽고 토론하는 프로그램입니다.</p>
+                        <p class="date">매월 셋째 주 일요일 15:00</p>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-image">🎬</div>
+                    <div class="program-content">
+                        <h3>영화 상영회</h3>
+                        <p>명작 영화를 큰 화면으로 감상하고 함께 이야기 나눠요.</p>
+                        <p class="date">매주 목요일 19:00</p>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-image">✍️</div>
+                    <div class="program-content">
+                        <h3>글쓰기 교실</h3>
+                        <p>생각을 글로 표현하는 방법을 배우는 창작 교실입니다.</p>
+                        <p class="date">매주 화요일 18:00 - 20:00</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="notice" class="notice-section">
+            <h2 class="section-title">공지사항</h2>
+            <ul class="notice-list">
+                <li class="notice-item">
+                    <span class="notice-title">2025년 1월 신규 프로그램 안내</span>
+                    <span class="notice-date">2024.12.20</span>
+                </li>
+                <li class="notice-item">
+                    <span class="notice-title">설 연휴 휴관 안내</span>
+                    <span class="notice-date">2024.12.15</span>
+                </li>
+                <li class="notice-item">
+                    <span class="notice-title">연말 특별 문화공연 개최</span>
+                    <span class="notice-date">2024.12.10</span>
+                </li>
+                <li class="notice-item">
+                    <span class="notice-title">문화원 회원 모집 안내</span>
+                    <span class="notice-date">2024.12.05</span>
+                </li>
+            </ul>
+        </section>
+
+        <section id="info">
+            <h2 class="section-title">이용안내</h2>
+            <div class="info-section">
+                <div class="info-card">
+                    <h3>⏰ 운영시간</h3>
+                    <p>평일: 09:00 - 21:00<br>
+                    주말: 10:00 - 18:00<br>
+                    월요일 휴관</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>📍 오시는 길</h3>
+                    <p><br>부산광역시 센텀중앙로 170(재송동) 해운대구 문화복합센터 4층  /   TEL 051.784.3400
+                    <br>
+                </p>
+                </div>
+
+                <div class="info-card">
+                    <h3>💰 이용요금</h3>
+                    <p>회원: 무료<br>
+                    비회원: 프로그램별 상이<br>
+                    학생할인 30%</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>📞 문의</h3>
+                    <p>전화: 02-1234-5678<br>
+                    이메일: info@culture.or.kr<br>
+                    평일 09:00 - 18:00</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer id="contact">
+        <p><strong>해운대문화원</strong></p>
+        <p>주소: 부산시 해운대구 샌텀중앙로| 전화: 051.784.3400</p>
+        <p>이메일:haeundae-cul@daum.net </p>
+        <p style="margin-top: 2rem; opacity: 0.7;">© 2026 해운대문화원. All rights reserved.</p>
+    </footer>
+</body>
+
+</head>
+<body>
+    
+</body>
+</html>
